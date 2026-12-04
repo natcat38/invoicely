@@ -18,7 +18,7 @@
 - Write code a junior could read — the owner studies this codebase to learn
   Java/Spring, so favor clarity over cleverness and comment the *why*.
 
-## Build & tooling gotchas (learned 2026-09-06)
+## Build & tooling gotchas
 
 - **Every commit reaches `main` through a PR, including docs-only ones.** Never
   push to `main` directly, even though the ruleset's admin bypass allows it.
