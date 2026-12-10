@@ -8,6 +8,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # Money is BigDecimal. A binary float cannot hold 0.1 exactly, so a
+      # double or float in the shipped Java is a rounding bug waiting for an
+      # invoice. Lines that are only a comment are ignored.
+      - name: No double or float in src/main
+        run: |
+          if grep -rnwE 'double|float|Double|Float|doubleValue|floatValue|parseDouble|parseFloat' src/main --include='*.java' |
+              grep -vE ':[0-9]+:[[:space:]]*(//|/\*|\*)'; then
+            echo '::error::Use BigDecimal: double and float are not allowed in src/main.'
+            exit 1
+          fi
       - uses: actions/setup-java@v6
         with:
           distribution: temurin

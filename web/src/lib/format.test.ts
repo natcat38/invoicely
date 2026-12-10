@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { amount, date, dateOfInstant, money, quantity } from "./format";
+import type { Instant, LocalDate } from "./types";
 
 /**
  * The formatters that have a way of being subtly wrong.
@@ -39,8 +40,8 @@ describe("date", () => {
     // The bug this guards: `new Date("2026-02-01")` is UTC midnight, which
     // prints as 31 January anywhere west of Greenwich. The invoice would show
     // a date one day earlier than the one the API stored.
-    expect(date("2026-02-01")).toBe("1 Feb 2026");
-    expect(date("2026-12-31")).toBe("31 Dec 2026");
+    expect(date("2026-02-01" as LocalDate)).toBe("1 Feb 2026");
+    expect(date("2026-12-31" as LocalDate)).toBe("31 Dec 2026");
   });
 });
 
@@ -48,15 +49,17 @@ describe("dateOfInstant", () => {
   it("converts a real timestamp to the Singapore business day", () => {
     // 20:00 UTC is already the next morning in Singapore (UTC+8), and the
     // business day is what this product measures in (ADR-0008).
-    expect(dateOfInstant("2026-09-05T20:00:00Z")).toBe("6 Sep 2026");
-    expect(dateOfInstant("2026-09-05T10:00:00Z")).toBe("5 Sep 2026");
+    expect(dateOfInstant("2026-09-05T20:00:00Z" as Instant)).toBe("6 Sep 2026");
+    expect(dateOfInstant("2026-09-05T10:00:00Z" as Instant)).toBe("5 Sep 2026");
   });
 
   it("is not interchangeable with date()", () => {
     // Passing a timestamp to `date` is the mistake that produced "NaN Sep
     // 2026" on the Team page. Asserted so the two stay distinct rather than
     // being "simplified" into one function later.
-    expect(date("2026-09-05T20:00:00Z")).toContain("NaN");
-    expect(dateOfInstant("2026-09-05T20:00:00Z")).not.toContain("NaN");
+    const instant = "2026-09-05T20:00:00Z" as Instant;
+    // @ts-expect-error -- `tsc -b` fails if date() ever accepts an Instant.
+    expect(date(instant)).toContain("NaN");
+    expect(dateOfInstant(instant)).not.toContain("NaN");
   });
 });

@@ -1,4 +1,4 @@
-import type { InvoiceStatus, PaymentMethod } from "./types";
+import type { Instant, InvoiceStatus, LocalDate, PaymentMethod } from "./types";
 
 /**
  * Display formatting. Nothing in this file computes anything.
@@ -64,7 +64,7 @@ export function quantity(value: number): string {
  * API. The business day is Asia/Singapore anyway (ADR-0008), and a date with
  * no time in it has no business being converted between zones.
  */
-export function date(isoDate: string): string {
+export function date(isoDate: LocalDate): string {
   const [year, month, day] = isoDate.split("-").map(Number);
   const MONTHS = [
     "Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -85,7 +85,7 @@ export function date(isoDate: string): string {
  * converted, and Asia/Singapore is the business day everything else in this
  * product is measured in (ADR-0008).
  */
-export function dateOfInstant(iso: string): string {
+export function dateOfInstant(iso: Instant): string {
   // Converted to a Singapore calendar date first, then handed to `date` so
   // both render through the same month table. Formatting it directly with
   // Intl would work but spells September "Sept" under en-SG, and the same
@@ -95,15 +95,16 @@ export function dateOfInstant(iso: string): string {
   const singaporeDate = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Singapore",
   }).format(new Date(iso));
-  return date(singaporeDate);
+  return date(singaporeDate as LocalDate);
 }
 
 /** Today in Singapore, as the `yyyy-mm-dd` an `<input type="date">` expects. */
-export function todayInSingapore(): string {
+export function todayInSingapore(): LocalDate {
   // `en-CA` formats as yyyy-mm-dd, which is exactly the input's wire format —
   // building it from getFullYear/getMonth would use the viewer's own zone and
   // could be a day out for someone travelling.
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Singapore" }).format(new Date());
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Singapore" }).format(new Date());
+  return today as LocalDate;
 }
 
 /** Statuses as the Product Scope writes them, not as the enum spells them. */

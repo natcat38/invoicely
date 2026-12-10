@@ -11,10 +11,22 @@
 
 export type Role = "OWNER" | "STAFF";
 
+/*
+ * Java's two kinds of date both arrive as strings, and formatting one as the
+ * other prints nonsense, so each gets its own type. Neither exists at runtime:
+ * `tsc` refuses an `Instant` where a `LocalDate` is wanted, and the reverse.
+ */
+
+/** A calendar day with no time or zone, from `LocalDate`: `2026-02-01`. */
+export type LocalDate = string & { readonly __brand: "LocalDate" };
+
+/** A moment in time, from `Instant`: `2026-09-06T05:12:33.482Z`. */
+export type Instant = string & { readonly __brand: "Instant" };
+
 /** `POST /auth/login`, `/auth/register` and `/auth/change-password`. */
 export type AuthResponse = {
   token: string;
-  expiresAt: string;
+  expiresAt: Instant;
   userId: number;
   name: string;
   email: string;
@@ -90,8 +102,8 @@ export type InvoiceSummary = {
   status: InvoiceStatus;
   clientId: number;
   clientName: string;
-  issueDate: string;
-  dueDate: string;
+  issueDate: LocalDate;
+  dueDate: LocalDate;
   total: Money;
   balance: Money;
 };
@@ -129,8 +141,8 @@ export type Invoice = {
   status: InvoiceStatus;
   client: ClientSummary;
   business: BusinessSummary;
-  issueDate: string;
-  dueDate: string;
+  issueDate: LocalDate;
+  dueDate: LocalDate;
   lineItems: LineItem[];
   subtotal: Money;
   /** Null when the business does not charge GST — the document omits the line. */
@@ -140,14 +152,14 @@ export type Invoice = {
   amountPaid: Money;
   balance: Money;
   rejectionNote: string | null;
-  sentAt: string | null;
-  createdAt: string;
+  sentAt: Instant | null;
+  createdAt: Instant;
 };
 
 export type Payment = {
   id: number;
   amount: Money;
-  paidAt: string;
+  paidAt: LocalDate;
   method: PaymentMethod;
   note: string | null;
   recordedBy: { id: number; name: string };
@@ -191,10 +203,10 @@ export type StaffMember = {
   email: string;
   role: Role;
   active: boolean;
-  createdAt: string;
+  createdAt: Instant;
   invoicesCreated: number;
   /** Latest of the invoices they created or sent; null if they have done neither. */
-  lastActive: string | null;
+  lastActive: Instant | null;
 };
 
 /**
@@ -207,6 +219,6 @@ export type CreatedStaff = {
   name: string;
   email: string;
   active: boolean;
-  createdAt: string;
+  createdAt: Instant;
   temporaryPassword: string;
 };
