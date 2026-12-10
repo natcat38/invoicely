@@ -1,17 +1,10 @@
-# Invoicely — Product Scope (v2)
+# Invoicely — Product Scope
 
-> v2 (2026-08-28): reshaped by the owner from freelancer-tool to small-business
-> tool — multi-staff roles (maker-checker), GST, owner-created staff accounts.
+## 1. Problem
 
-## 1. Background & Problem Statement
-
-Small businesses invoice clients through spreadsheets and Word templates. There
-is no shared place for the team to see who owes what, which invoices are
-overdue, or what was earned this month — and no control over which staff member
-may actually send an invoice or touch the money numbers.
-
-This is also a portfolio piece: production-shaped backend competence (Java 25,
-Spring Boot 4, Spring Security with roles, PostgreSQL) plus a designed frontend.
+Small businesses invoice through spreadsheets and Word templates: the team
+cannot see who owes what, and nothing controls who may send an invoice or touch
+the money numbers.
 
 ## 2. Proposed Solution
 
@@ -38,9 +31,6 @@ Hard rules (enforced in the API, mirrored in the UI):
 - A payment cannot exceed the invoice's remaining balance
 - STAFF cannot send invoices, record payments, view dashboard/revenue, or manage team
 - Money is exact decimal, single currency (SGD)
-
-Phases: **Phase 1 — API**, **Phase 2 — UI** (SaaS app layer + paper document
-layer per the Design Direction).
 
 ## 3. Roles & Permissions
 
@@ -73,19 +63,20 @@ States: `DRAFT → PENDING_APPROVAL → SENT → (OVERDUE) → PAID`
 | PAID | ❌ | ❌ | ❌ | ❌ | — |
 
 All ❌ → HTTP 409 Problem Details naming the current status. Role violations
-(staff attempting send) → 403 with `"Only the owner can send invoices."`
+(staff attempting send) → 403 with `"Your role does not allow this."`
 
 ## 5. User-Facing Behaviour
 
 ### 5.1 Auth & team
 Register = business name + owner name + owner email/password. Owner's Team page
-lists staff, adds them (name, email, temp password shown once), deactivates them. First staff login forces
-a password change before anything else. Copy: `"Set a new password to continue."`
+lists staff, adds them (name, email, temp password shown once), deactivates
+them. First staff login forces a password change before anything else.
 
 ### 5.2 Clients
 A client holds: company name, contact person, email, phone, billing address,
 **UEN**, and free-text **payment notes** (e.g. PayNow/bank details) — UEN and
-payment notes print on the invoice document. Archive rule as before.
+payment notes print on the invoice document. A client with invoices cannot be
+deleted, only archived.
 
 ### 5.2a Business settings & GST
 Business settings (owner): **default payment terms** (7/14/30 days, a new
@@ -102,18 +93,14 @@ rewrite sent invoices. Unregistered businesses show no GST line.
   **"needs attention first"**: OVERDUE, then PENDING_APPROVAL, then newest —
   the list is a to-do, not an archive.
 - Builder (DRAFT): **side-by-side split** — form left, live paper-document
-  preview right (stacks on mobile). Staff button:
-  **Submit for approval**. Owner buttons: **Send** (direct) or via queue.
+  preview right (stacks on mobile). The saved draft's page has
+  **Submit for approval** and, for the owner, **Send** (direct) or via queue.
 - PENDING_APPROVAL: read-only to staff; owner sees **Approve & send** /
   **Reject** (note required, invoice returns to DRAFT with the note visible).
-- Editing a non-draft: `"Sent invoices can't be edited. Create a new invoice."`
 - Numbering `INV-<year>-<seq>` per business, assigned at creation.
 
 ### 5.4 Payments (owner only)
-Form captures amount, date, **method** (Bank transfer / PayNow / Cash /
-Cheque), and a free-text note. Pre-fills remaining balance; overpay blocked:
-`"Amount exceeds the remaining balance (S$1,047.80)."` Full payment → PAID,
-toast `"Invoice INV-2026-0042 marked as paid."`
+Overpayment is blocked; paying the balance down to zero marks the invoice PAID.
 
 ### 5.5 Validation layering
 Every rule enforced twice: UI inline (convenience) and API (authoritative,
@@ -125,9 +112,3 @@ Multi-currency · real emails (send = status + document) · PDF export & public
 invoice links (v2 — document layer is built to make this cheap) · credit notes ·
 recurring invoices · multiple businesses per user · password reset flows beyond
 forced first-login change.
-
-## 7. Rollout Plan
-
-Public GitHub repo to house standard. Phase 1 (API): ~7–8 weeks part-time while
-learning Java/Spring. Phase 2 (UI): ~2.5 weeks. Deployed demo with a seeded
-business (1 owner + 1 staff) so reviewers can try both roles.

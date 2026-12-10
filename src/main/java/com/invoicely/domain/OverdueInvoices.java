@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 /**
  * SENT &rarr; OVERDUE is automatic (Product Scope &sect;4): once an invoice's
  * due date has passed, nobody has to click anything for it to read as overdue.
- * That happens two ways, matching the Tech Scope's Task 5 note:
+ * That happens two ways:
  *
  * <ul>
  *   <li>{@link #flipSentInvoicesPastDueToOverdue()} is a daily job that

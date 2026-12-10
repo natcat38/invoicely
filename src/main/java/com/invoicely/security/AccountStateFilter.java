@@ -29,9 +29,9 @@ import tools.jackson.databind.ObjectMapper;
  *
  * <p><b>Is the account still active?</b> A token stays valid until it expires,
  * so an owner who deactivates a staff member at 10:00 would otherwise be
- * ignored until that person's token ran out. The Tech Scope is explicit that
- * deactivation must bite on the next request, so the flag is read from the
- * database rather than from the token. This answers {@code 403}, not
+ * ignored until that person's token ran out. Deactivation must bite on the
+ * next request, so the flag is read from the database rather than from the
+ * token. This answers {@code 403}, not
  * {@code 401}: the token is genuine and the caller really is who they claim to
  * be, so the failure is authorisation, not authentication (ADR-0010).
  *

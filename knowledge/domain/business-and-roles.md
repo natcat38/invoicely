@@ -2,9 +2,9 @@
 type: Domain Entity
 title: Business & Roles
 description: The business is the ownership boundary; users are OWNER or STAFF with a maker-checker permission split.
-resource: ../../docs/Invoice_Tech_Scope.md
+resource: ../../docs/Invoice_Product_Scope.md
 tags: [domain, rbac, security]
-timestamp: 2026-08-28T00:00:00Z
+timestamp: 2026-12-10T00:00:00Z
 ---
 
 # Schema
@@ -61,7 +61,7 @@ could lock out every other. Accounts registered normally are unaffected.
 
 # Citations
 
-`docs/Invoice_Product_Scope.md` §3 · `docs/Invoice_Tech_Scope.md` Task 4 ·
+`docs/Invoice_Product_Scope.md` §3 ·
 `docs/adr/0001-business-as-ownership-boundary.md` (why cross-business is 404) ·
 `docs/adr/0002-jwt-shape-and-storage.md` (what the token carries, and why so
 little) · `docs/adr/0003-temporary-password-flow.md` (how staff get their first

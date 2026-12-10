@@ -2,9 +2,9 @@
 type: Domain Process
 title: Invoice Lifecycle
 description: The maker-checker invoice status machine — DRAFT, PENDING_APPROVAL, SENT, OVERDUE, PAID — and which role may drive each transition.
-resource: ../../docs/Invoice_Tech_Scope.md
+resource: ../../docs/Invoice_Product_Scope.md
 tags: [domain, invoice, state-machine, rbac]
-timestamp: 2026-08-28T00:00:00Z
+timestamp: 2026-12-10T00:00:00Z
 ---
 
 # Schema
@@ -33,4 +33,4 @@ DRAFT). Owner may also send their own DRAFT directly.
 
 # Citations
 
-`docs/Invoice_Product_Scope.md` §4 · `docs/Invoice_Tech_Scope.md` §2.
+`docs/Invoice_Product_Scope.md` §4.

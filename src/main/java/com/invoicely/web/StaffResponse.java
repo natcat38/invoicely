@@ -10,7 +10,7 @@ import java.time.Instant;
  * <p>{@code invoicesCreated} and {@code lastActive} are Task 5's per-staff
  * aggregates: how many invoices this person has created, and the more recent
  * of their own {@code created_at} (drafting) and {@code sent_at} (sending) —
- * there is no separate activity-tracking table, per the Tech Scope. Both come
+ * there is no separate activity-tracking table. Both come
  * from {@link TeamService}, which computes them for the whole team in two
  * queries rather than one per row; this record just carries the numbers.
  * {@code lastActive} is null for someone who has done neither.

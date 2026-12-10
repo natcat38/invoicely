@@ -4,14 +4,14 @@ title: Money
 description: Representation and arithmetic rules for all monetary amounts — BigDecimal, single currency, derived totals.
 resource: ../../docs/Invoice_Tech_Scope.md
 tags: [domain, money, invariants]
-timestamp: 2026-08-28T00:00:00Z
+timestamp: 2026-12-10T00:00:00Z
 ---
 
 # Schema
 
 - Storage: `NUMERIC(19,4)` in PostgreSQL; `BigDecimal` in Java; scale 2 at the
   API boundary; `RoundingMode.HALF_UP`. Never float/double.
-- Single currency: SGD. No multi-currency, no tax computation (out of scope).
+- Single currency: SGD (multi-currency is out of scope).
 
 Derived values (never accepted as client input):
 
