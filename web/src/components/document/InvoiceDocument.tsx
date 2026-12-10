@@ -1,5 +1,5 @@
 import { amount, date, money, quantity as formatQuantity, statusLabel } from "@/lib/format";
-import type { InvoiceStatus } from "@/lib/types";
+import type { InvoiceStatus, LocalDate } from "@/lib/types";
 import { Stamp } from "./Stamp";
 
 /**
@@ -22,9 +22,9 @@ import { Stamp } from "./Stamp";
 export type InvoiceDocumentModel = {
   number: string;
   status: InvoiceStatus;
-  issueDate: string;
+  issueDate: LocalDate;
   /** Null while it is not known yet (a staff member's unsaved draft). */
-  dueDate: string | null;
+  dueDate: LocalDate | null;
   business: { name: string; address: string | null; uen: string | null; gstRegistered: boolean };
   client: {
     name: string;

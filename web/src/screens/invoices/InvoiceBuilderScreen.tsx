@@ -10,7 +10,7 @@ import { todayInSingapore } from "@/lib/format";
 import { useApiQuery, keys } from "@/lib/hooks";
 import { previewLineTotal, previewTotals } from "@/lib/preview-totals";
 import { usePageTitle } from "@/lib/usePageTitle";
-import type { Client, Invoice, Page, SettingsResponse } from "@/lib/types";
+import type { Client, Invoice, LocalDate, Page, SettingsResponse } from "@/lib/types";
 import { useCreateInvoice, useInvoice, useUpdateInvoice } from "./useInvoice";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -157,8 +157,12 @@ function Builder({ existing }: { existing?: Invoice }) {
   usePageTitle(existing ? `Edit ${existing.number}` : "New invoice");
 
   const [clientId, setClientId] = useState<string>(existing ? String(existing.client.id) : "");
-  const [issueDate, setIssueDate] = useState(existing?.issueDate ?? todayInSingapore());
-  const [dueDate, setDueDate] = useState(existing?.dueDate ?? "");
+  // A date input yields yyyy-mm-dd, or "" when cleared: the `onChange`
+  // handlers below are where typed text becomes a `LocalDate`.
+  const [issueDate, setIssueDate] = useState<LocalDate | "">(
+    existing?.issueDate ?? todayInSingapore(),
+  );
+  const [dueDate, setDueDate] = useState<LocalDate | "">(existing?.dueDate ?? "");
   const [lines, setLines] = useState<LineDraft[]>(
     existing
       ? existing.lineItems.map((line) => ({
@@ -395,7 +399,7 @@ function Builder({ existing }: { existing?: Invoice }) {
                   id="issueDate"
                   type="date"
                   value={issueDate}
-                  onChange={(event) => setIssueDate(event.target.value)}
+                  onChange={(event) => setIssueDate(event.target.value as LocalDate | "")}
                 />
               </div>
               <div className="space-y-2">
@@ -404,7 +408,7 @@ function Builder({ existing }: { existing?: Invoice }) {
                   id="dueDate"
                   type="date"
                   value={effectiveDueDate}
-                  onChange={(event) => setDueDate(event.target.value)}
+                  onChange={(event) => setDueDate(event.target.value as LocalDate | "")}
                   aria-describedby={effectiveDueDate ? undefined : "dueDate-hint"}
                 />
                 {/* Staff cannot read the payment terms (owner-only), so the
@@ -563,8 +567,8 @@ function Builder({ existing }: { existing?: Invoice }) {
  * anyone west of Greenwich. The business day is Asia/Singapore (ADR-0008),
  * and a plain date has no time to convert anyway.
  */
-function addDays(isoDate: string, days: number): string {
+function addDays(isoDate: LocalDate, days: number): LocalDate {
   const [year, month, day] = isoDate.split("-").map(Number);
   const shifted = new Date(Date.UTC(year, month - 1, day + days));
-  return shifted.toISOString().slice(0, 10);
+  return shifted.toISOString().slice(0, 10) as LocalDate;
 }

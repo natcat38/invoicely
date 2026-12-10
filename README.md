@@ -1,7 +1,7 @@
 # Invoicely
 
 [![CI](https://github.com/natcat38/invoicely/actions/workflows/ci.yml/badge.svg)](https://github.com/natcat38/invoicely/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-142%20API%20%2B%2018%20web-brightgreen)
+![Tests](https://img.shields.io/badge/tests-142%20API%20%2B%2020%20web-brightgreen)
 ![Java](https://img.shields.io/badge/Java-25-orange)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1-brightgreen)
 
@@ -135,9 +135,8 @@ would take to merge them.
 
 ## Status
 
-**Phase 1 (the API) is complete** — Tasks 1–6 of the
-[Tech Scope](docs/Invoice_Tech_Scope.md): domain model, CRUD, JWT auth with
-roles, the full lifecycle and payments, tests, CI.
+**Phase 1 (the API) is complete**: domain model, CRUD, JWT auth with roles,
+the full lifecycle and payments, tests, CI.
 
 It was then put through a **full self-audit** before the UI started — security,
 money and lifecycle, domain model, test gaps, architecture — and the findings
@@ -184,7 +183,8 @@ To run the tests instead (spins up its own throwaway Postgres, no
 
 ### The UI
 
-Needs Node 20+. In a second terminal, with the API already running:
+Needs Node 22.12 or newer (CI uses 24). In a second terminal, with the API
+already running:
 
 ```powershell
 cd web
@@ -445,7 +445,7 @@ src/main/java/com/invoicely/
   web/        Controllers, DTOs, services, exception handling
 docs/
   Invoice_Product_Scope.md    behaviour, roles, lifecycle, GST rules
-  Invoice_Tech_Scope.md       stack, schema, task breakdown
+  Invoice_Tech_Scope.md       API rules and the worked money example
   Invoice_Design_Direction.md Phase 2 UI layers (built; see web/)
   adr/                        the decision records linked above
 web/          React UI: the app layer and the paper-document layer

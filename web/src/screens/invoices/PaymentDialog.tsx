@@ -58,7 +58,7 @@ export function PaymentDialog({
 
 function PaymentForm({ invoice, onDone }: { invoice: Invoice; onDone: () => void }) {
   const [amountText, setAmountText] = useState(invoice.balance.toFixed(2));
-  const [paidAt, setPaidAt] = useState(todayInSingapore());
+  const [paidAt, setPaidAt] = useState<string>(todayInSingapore());
   const [method, setMethod] = useState<PaymentMethod>("BANK_TRANSFER");
   const [note, setNote] = useState("");
   const [error, setError] = useState<ApiError | null>(null);

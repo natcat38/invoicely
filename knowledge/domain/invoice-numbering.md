@@ -4,7 +4,7 @@ title: Invoice Numbering
 description: How invoice numbers are formed and allocated — per business, per year, assigned at creation and never reused.
 resource: ../../docs/adr/0004-invoice-numbering.md
 tags: [domain, invoice, invariants]
-timestamp: 2026-09-05T00:00:00Z
+timestamp: 2026-12-10T00:00:00Z
 ---
 
 # Schema
@@ -34,7 +34,7 @@ before every existing one.
 
 # Citations
 
-`docs/Invoice_Product_Scope.md` §5.3 · `docs/Invoice_Tech_Scope.md` §2 ·
+`docs/Invoice_Product_Scope.md` §5.3 ·
 `docs/adr/0004-invoice-numbering.md`. Numbers are assigned when the invoice is
 created, before any of the transitions in
 [Invoice lifecycle](/domain/invoice-lifecycle.md).

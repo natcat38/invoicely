@@ -1,8 +1,26 @@
 # Weekly bump PRs for pinned GitHub Actions, including the OKF validator,
 # which is pinned to a full commit SHA (see okf-portfolio-standard's README).
+# Monthly bump PRs for Maven and the web app's npm packages: minor and patch
+# arrive as one PR, each major on its own.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]

@@ -95,7 +95,7 @@ public class TeamService {
     /**
      * The more recent of this user's own {@code created_at} (drafting an
      * invoice) and {@code sent_at} (sending one) — there is no separate
-     * activity-tracking table, per the Tech Scope. Null when neither happened.
+     * activity-tracking table. Null when neither happened.
      */
     private Instant lastActive(Map<Long, Object[]> created, Map<Long, Object[]> sent, Long userId) {
         Object[] createdRow = created.get(userId);
