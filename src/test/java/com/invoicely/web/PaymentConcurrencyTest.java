@@ -146,7 +146,7 @@ class PaymentConcurrencyTest {
         String paymentsJson = mockMvc.perform(get("/invoices/" + invoice.getId() + "/payments").headers(headers))
                 .andReturn().getResponse().getContentAsString();
         assertThat(paymentsJson).contains("\"amount\":900.00").doesNotContain("1800.00");
-        assertThat(new com.fasterxml.jackson.databind.ObjectMapper().readTree(paymentsJson)).hasSize(1);
+        assertThat(new tools.jackson.databind.ObjectMapper().readTree(paymentsJson)).hasSize(1);
     }
 
     private String paymentBody(String amount) {
